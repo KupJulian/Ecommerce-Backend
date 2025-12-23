@@ -1,0 +1,18 @@
+<h2>Carrito</h2>
+
+{{#if cart.products.length}}
+<ul>
+    {{#each cart.products}}
+    <li>
+        <strong>{{this.product.title}}</strong><br>
+        Precio: ${{this.product.price}}<br>
+        Cantidad: {{this.quantity}}
+    </li>
+    <hr>
+    {{/each}}
+</ul>
+{{else}}
+<p>El carrito está vacío</p>
+{{/if}}
+
+<a href="/products">Seguir comprando</a>
