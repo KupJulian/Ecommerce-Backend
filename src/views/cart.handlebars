@@ -1,18 +1,14 @@
-<h2>Carrito</h2>
+<h1>Carrito {{cart._id}} </h1>
 
-{{#if cart.products.length}}
 <ul>
     {{#each cart.products}}
     <li>
-        <strong>{{this.product.title}}</strong><br>
-        Precio: ${{this.product.price}}<br>
-        Cantidad: {{this.quantity}}
+        {{this.product.title}} - Cantidad: {{this.quantity}}
+        <button onclick="removeFromCart('{{this.product._id}}')">Eliminar</button>
     </li>
-    <hr>
     {{/each}}
 </ul>
-{{else}}
-<p>El carrito está vacío</p>
-{{/if}}
 
-<a href="/products">Seguir comprando</a>
+<button onclick="clearCart()">Vaciar carrito</button>
+
+<script src="/js/cart.js"></script>

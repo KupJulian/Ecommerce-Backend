@@ -22,11 +22,24 @@ router.put("/:cid", async (req, res) => {
 
 router.put("/:cid/products/:pid", async (req, res) => {
     const cart = await CartModel.findById(req.params.cid);
-    const product = cart.products.find(p => p.product == req.params.pid);
-    product.quantity = req.body.quantity;
+
+    const existingProduct = cart.products.find(
+        p => p.product.toString() === req.params.pid
+    );
+
+    if (existingProduct) {
+        existingProduct.quantity = req.body.quantity;
+    } else {
+        cart.products.push({
+            product: req.params.pid,
+            quantity: req.body.quantity
+        });
+    }
+
     await cart.save();
     res.json(cart);
 });
+
 
 router.delete("/:cid/products/:pid", async (req, res) => {
     const cart = await CartModel.findById(req.params.cid);
